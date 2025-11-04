@@ -1,0 +1,114 @@
+CREATE DATABASE VIDASANA_EXAMEN; 
+
+USE VIDASANA_EXAMEN;
+
+
+CREATE TABLE médicos --creamos la tabla para los medicos
+
+(
+
+id_medico INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+medico_name VARCHAR(50) NOT NULL,
+medico_lastname VARCHAR(50) NOT NULL,
+medico_especia INT(50)
+
+);
+
+
+CREATE TABLE especialidades --creamos la tabla para las especialidades 
+
+(
+id_especialidad INT(50) PRIMARY KEY AUTO_INCREMENT NOT NULL,
+especialidad_name VARCHAR(100) NOT NULL
+
+); 
+
+
+
+CREATE TABLE citas --creamos la tabla para las citas 
+(
+
+id_cita INT PRIMARY KEY AUTO_INCREMENT NOT NULL, 
+cita_fecha DATE NOT NULL, 
+cita_lugar VARCHAR(50) NOT NULL
+
+); 
+
+
+
+CREATE TABLE pacientes --creamos la tabla para los pacientes 
+
+(
+
+id_paciente INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+paciente_name VARCHAR(50) NOT NULL,
+paciente_lastname VARCHAR(50) NOT NULL,
+paciente_cita INT(50)
+
+);
+
+
+--insertamos datos 
+--primero los dependientes para no tener errores en inserciones de datos por fk
+
+INSERT INTO citas (cita_fecha, cita_lugar) 
+VALUES 
+('2024-09-01', "Consult 101"),
+('2024-09-02', "Consult 102"),
+('2024-09-03', "Consult 103"),
+('2024-09-04', "Consult 101"),
+('2024-09-04', "Consult 102");
+
+
+INSERT INTO especialidades (especialidad_name)
+("Pediatria),
+("Oftamología"),
+("Fonoaudiología"),
+("Citología"),
+("Cardiología");
+
+INSERT INTO medicos(medico_name, medico_lastname, medico_especia, medico_cita) 
+VALUES 
+("John", "Doe",1,1), 
+("Marie", "Doe",2,2), 
+("Juan", "Fuentes",3,3), 
+("Paul", "Smith",4,4), 
+("Claire", "Elmore",5,5);
+
+INSERT INTO pacientes(paciente_name, paciente_lastname, paciente_cita)
+VALUES
+("Pepito", "Perez", 1 ),
+("Juanito", "Alimaña", 2 ),
+("Andres ", "Arcos", 3),
+("Juan ", "Camilo", 4),
+("Laura", "Delgado", 5);
+
+
+
+--creamos los constrains para las fk
+
+ALTER TABLE `medicos` ADD CONSTRAINT `medico_especialidad` FOREIGN KEY (`medico_especia`) REFERENCES `especialidades`(`id_especialidad`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+ALTER TABLE `medicos` ADD CONSTRAINT `medico_citas` FOREIGN KEY (`medico_cita`) REFERENCES `citas`(`id_cita`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+ALTER TABLE `pacientes` ADD CONSTRAINT `paciente_citas` FOREIGN KEY (`paciente_cita`) REFERENCES `citas`(`id_cita`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+
+
+-- CONSULTAS
+
+SELECT id_cita AND cita_fecha FROM `citas`; --PARA CONSULTAR EL ID Y LA FECHA DE LA TABLA CITAS
+SELECT paciente_name FROM `pacientes` WHERE NOT paciente_name = "Juan"; --PARA CONSULTAR TODOS LOS NOMBRES DE LOS PACIENTES QUE NO SEAN "Juan" 
+SELECT especialidad_name FROM especialidades WHERE especialidad_name LIKE '%a';--Para consultar de la tabla especialidades la columna con el nombre de la especialidad que termine en a
+
+
+-- INNER JOIN 
+--Para que tome las tablas médicos y especialidades les haga un INNER JOIN en sus ids
+SELECT * FROM medicos  
+INNER JOIN especialidades 
+ON medicos.id_medico = especialidades.id_especialidad;
+
+
+
+
+
